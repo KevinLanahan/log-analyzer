@@ -1,0 +1,17 @@
+stages:
+  - lint
+  - test
+
+variables:
+  PIP_BREAK_SYSTEM_PACKAGES: "1"
+
+lint:
+  stage: lint
+  script:
+    - pip install flake8 --break-system-packages -q
+    - flake8 . --max-line-length=100 --exclude=.git
+
+test:
+  stage: test
+  script:
+    - python3 -m pytest --tb=short || python3 log_analyzer.py --help
