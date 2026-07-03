@@ -1,0 +1,29 @@
+version: 2.1
+
+jobs:
+  lint:
+    docker:
+      - image: python:3.11-slim
+    steps:
+      - checkout
+      - run:
+          name: Install flake8
+          command: pip install flake8 -q
+      - run:
+          name: Run lint
+          command: flake8 . --max-line-length=100 --exclude=.git
+
+  test:
+    docker:
+      - image: python:3.11-slim
+    steps:
+      - checkout
+      - run:
+          name: Run analyzer
+          command: python log_analyzer.py --help
+
+workflows:
+  main:
+    jobs:
+      - lint
+      - test
